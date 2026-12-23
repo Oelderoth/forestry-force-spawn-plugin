@@ -153,7 +153,9 @@ public class ForestryPluginPanel extends PluginPanel
 		for (var timer : forceSpawnService.getTreeTimers()) {
 			var key = Pair.of(timer.getTree().hashCode(), timer.getWorld());
 			unknownKeys.remove(key);
-			if (timerPanelsByHash.containsKey(key)) continue;
+			// A tree started again has a new timer under the same key: the old panel would show the old time
+			var existing = timerPanelsByHash.get(key);
+			if (existing != null && existing.getTimer().equals(timer)) continue;
 
 			var panel = new TreeTimerPanel(config, itemManager, worldHopService, timer, (owner) -> {
 				if (forceSpawnService.getTreeTimers().isEmpty()) return;

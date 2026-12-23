@@ -68,7 +68,18 @@ public class ForestryPlugin extends Plugin
 		woodcuttingService.enable();
 		overlayManager.add(forceSpawnOverlay);
 		clientToolbar.addNavigation(pluginPanel.getNavigationButton());
-		panelUpdateFuture = executorService.scheduleAtFixedRate(pluginPanel::update, 200, 200, TimeUnit.MILLISECONDS);
+		var panel = pluginPanel;
+		panelUpdateFuture = executorService.scheduleAtFixedRate(() -> {
+			try
+			{
+				panel.update();
+			}
+			catch (RuntimeException e)
+			{
+				// Thrown on, it would end the schedule and freeze the panel until the plugin is restarted
+				log.warn("Panel update failed", e);
+			}
+		}, 200, 200, TimeUnit.MILLISECONDS);
 	}
 
 	@Override

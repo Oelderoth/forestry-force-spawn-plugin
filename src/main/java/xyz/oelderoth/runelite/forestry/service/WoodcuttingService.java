@@ -155,6 +155,18 @@ public class WoodcuttingService
 		return objOpt;
 	}
 
+	/** Whether the tree's tile is loaded and the tree isn't standing on it (false when it can't be seen from here). */
+	public boolean isTreeGone(ObjectPosition tree) {
+		var worldView = client.getTopLevelWorldView();
+		var localPoint = LocalPoint.fromWorld(worldView, tree.getPoint());
+		if (localPoint == null) return false;
+
+		var tile = worldView.getScene().getTiles()[tree.getPoint().getPlane()][localPoint.getSceneX()][localPoint.getSceneY()];
+		if (tile == null) return false;
+
+		return Arrays.stream(tile.getGameObjects()).noneMatch(it -> it != null && tree.matches(it));
+	}
+
 	@Subscribe
 	private void onScriptPreFired(ScriptPreFired scriptPreFired)
 	{
