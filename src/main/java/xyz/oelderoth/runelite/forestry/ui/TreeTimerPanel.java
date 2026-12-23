@@ -8,6 +8,7 @@ import java.util.function.Consumer;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.Constants;
 import net.runelite.client.game.ItemManager;
@@ -29,6 +30,7 @@ import xyz.oelderoth.runelite.forestry.ui.icons.Icons;
 public class TreeTimerPanel extends JPanel
 {
 	private final ForestryPluginConfig config;
+	@Getter
 	private final TreeTimer timer;
 
 	private final JLabel estimateLabel = new LabelBuilder()
